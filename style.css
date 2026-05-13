@@ -1,0 +1,1278 @@
+/* ==========================================
+   1. ПОДКЛЮЧЕНИЕ ШРИФТОВ И СБРОС СТИЛЕЙ
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Helvetica:wght@300;400;500;600;700&family=Inria+Serif:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    font-family: 'Helvetica', sans-serif;
+}
+
+html, body, h1, h2, h3, h4, p, a, button, input, label, span, li, time {
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+/* Ограничивающий контейнер сайта */
+.site-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* ==========================================
+   2. ФИРМЕННАЯ ШАПКА И НАВИГАЦИЯ (ЦВЕТАСТЫЙ СТИЛЬ)
+   ========================================== */
+header {
+    width: 100%;
+    background-color: #ffffff;
+    position: relative;
+    padding: 30px 120px 20px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid #380b0e21;
+}
+
+/* Верхняя линия шапки: Заяц, Название, Кнопка */
+.header-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Логотип-заяц слева */
+.header-logo-img {
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Название WHITE RABBIT по центру */
+.header-title-center h1 {
+    font-family: 'Helvetica', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000000;
+    letter-spacing: 0em;
+}
+.header-title-center a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Кнопка Позвонить справа */
+.header-btn-right .phone-link {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #000000;
+    text-decoration: none;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 2px;
+}
+
+/* Блок навигационного меню */
+header nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #0000001a;
+}
+
+.burger-checkbox {
+    display: none;
+}
+
+/* Иконка бургера (изначально скрыта) */
+.burger-icon {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 100;
+    position: absolute;
+    right: 20px;
+    top: 40px;
+}
+
+.burger-icon span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: #380b0e;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Ссылки десктопного меню */
+header nav ul.menu-links {
+    display: flex;
+    gap: 55px; /* Фирменный отступ из макета */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header nav ul.menu-links li a {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #380b0ea6; /* Фирменный полупрозрачный бордовый */
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+/* Активное состояние и ховер */
+header nav ul.menu-links li a:hover,
+header nav ul.menu-links li a.active {
+    color: #444444; /* Фирменный темный цвет для активного пункта */
+    font-weight: 500;
+}
+
+/* ==========================================
+   3. СТИЛИ ДЛЯ КНОПОК И КОНТЕНТА БЛОКОВ
+   ========================================== */
+main {
+    flex: 1;
+    width: 100%;
+    padding: 40px 120px;
+    position: relative;
+}
+
+.hero-cover {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.about-grid {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.left-col,
+.right-col {
+    width: 48%;
+    min-height: 320px;
+}
+
+.left-col {
+    float: left;
+}
+
+.right-col {
+    float: right;
+}
+
+.about-text {
+    padding: 8px 0;
+}
+
+.about-grid::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.tall-photo {
+    height: 520px;
+}
+
+.square-photo {
+    height: 360px;
+}
+
+.wide-photo {
+    width: 100%;
+    height: 320px;
+    margin-bottom: 12px;
+}
+
+/* ==========================================
+   3.0 ГЛАВНАЯ СТРАНИЦА
+   ========================================== */
+.home-main {
+    padding-top: 0;
+}
+
+.home-main .hero-cover {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto 20px;
+    height: clamp(220px, 30vw, 380px);
+}
+
+.home-main .about-grid {
+    margin-bottom: 18px;
+}
+
+.home-main .left-col,
+.home-main .right-col {
+    width: 49%;
+}
+
+.home-main .about-text .text-title-main {
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+.home-main .about-text .text-desc-main {
+    font-size: 16px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.home-main .quote-photo {
+    width: 100%;
+    height: 225px;
+    margin-top: 14px;
+}
+
+.home-main .quote-photo img {
+    object-position: center 72%;
+}
+
+.home-main .tall-photo {
+    height: 640px;
+}
+
+.home-main .tall-photo img {
+    object-position: center 28%;
+}
+
+.home-main .square-photo {
+    height: 430px;
+}
+
+.home-main .square-photo img {
+    object-position: center 58%;
+}
+
+.home-main .about-grid.reverse .text-title-main {
+    font-size: 32px;
+}
+
+.home-main .about-grid.reverse .layer-frame-2104 {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.home-main .wide-photo {
+    height: 270px;
+    margin-bottom: 10px;
+}
+
+.home-cta-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   3.05 СТРАНИЦА МЕНЮ
+   ========================================== */
+.menu-main .text-title-main {
+    margin-bottom: 20px;
+}
+
+.menu-switcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.menu-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.menu-tab {
+    border: 1px solid #380b0e33;
+    background: #ffffff;
+    color: #380b0e;
+    padding: 10px 14px;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.menu-tab.active {
+    background: #380b0e;
+    color: #f5e7ba;
+}
+
+.menu-arrow {
+    border: 1px solid #380b0e33;
+    background: #ffffff;
+    color: #380b0e;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.menu-content {
+    display: none;
+    border: 1px solid #e4d9db;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+.menu-content.active {
+    display: block;
+}
+
+.menu-section-title {
+    font-size: 28px;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid #eeeeee;
+    padding: 10px 0;
+    font-size: 16px;
+}
+
+.menu-dish-btn {
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: #1f1f1f;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1.35;
+}
+
+.menu-dish-btn:hover {
+    color: #380b0e;
+    text-decoration: underline;
+}
+
+.menu-book-btn {
+    max-width: 280px;
+    margin: 20px auto 0;
+    display: flex;
+}
+
+.menu-dish-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: 1300;
+}
+
+.menu-dish-modal.is-open {
+    display: flex;
+}
+
+.menu-dish-modal-card {
+    width: 100%;
+    max-width: 620px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 20px 18px;
+    position: relative;
+    max-height: 86vh;
+    overflow: auto;
+}
+
+.menu-dish-close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    color: #444444;
+}
+
+.menu-dish-title {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    padding-right: 28px;
+}
+
+.menu-dish-photo {
+    width: 100%;
+    height: 260px;
+    margin-bottom: 12px;
+}
+
+.menu-dish-composition-title {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #555555;
+    margin-bottom: 6px;
+}
+
+.menu-dish-composition {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #2f2f2f;
+}
+
+/* ==========================================
+   3.1 СТРАНИЦА КУХНЯ
+   ========================================== */
+.kitchen-main {
+    padding-top: 0;
+}
+
+.kitchen-hero {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto 20px;
+    height: clamp(220px, 30vw, 380px);
+}
+
+.kitchen-hero img {
+    object-position: center center;
+}
+
+.kitchen-intro {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.kitchen-intro-photo {
+    width: 52%;
+    height: 290px;
+    float: left;
+}
+
+.kitchen-intro-text {
+    width: 44%;
+    float: right;
+}
+
+.kitchen-intro-text-wide {
+    width: 100%;
+    float: none;
+}
+
+.kitchen-intro::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.kitchen-intro-text .text-title-main {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.kitchen-intro-text .text-desc-main {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.kitchen-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.kitchen-gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.kitchen-cta-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+/* ==========================================
+   3.2 СТРАНИЦА НОВОСТИ
+   ========================================== */
+.news-main {
+    padding-top: 0;
+}
+
+.news-hero {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto 20px;
+    height: clamp(220px, 30vw, 380px);
+}
+
+.news-hero img {
+    object-position: center center;
+}
+
+.news-hero img,
+.kitchen-hero img,
+.atmo-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-list {
+    width: 100%;
+}
+
+.news-item {
+    margin-bottom: 26px;
+    cursor: pointer;
+}
+
+.news-title {
+    font-family: 'Helvetica', Arial, sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.news-date {
+    display: inline-block;
+    font-family: 'Helvetica', sans-serif;
+    font-size: 12px;
+    color: #777777;
+    margin-bottom: 10px;
+}
+
+.news-image {
+    width: 100%;
+    height: 230px;
+    margin-bottom: 10px;
+}
+
+.news-text {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 15px;
+    line-height: 1.25;
+    color: #2f2f2f;
+    margin-bottom: 10px;
+}
+
+.news-open-btn {
+    border: 1px solid #380b0e66;
+    background: transparent;
+    color: #380b0e;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.news-open-btn:hover {
+    background: #380b0e;
+    color: #f5e7ba;
+}
+
+.news-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: 1300;
+}
+
+.news-modal.is-open {
+    display: flex;
+}
+
+.news-modal-card {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px 24px 20px;
+    position: relative;
+    max-height: 85vh;
+    overflow: auto;
+}
+
+.news-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    color: #444444;
+}
+
+.news-modal-title {
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    padding-right: 28px;
+}
+
+.news-modal-date {
+    display: inline-block;
+    font-size: 13px;
+    color: #777777;
+    margin-bottom: 14px;
+}
+
+.news-modal-text {
+    font-size: 16px;
+    line-height: 1.45;
+    color: #2f2f2f;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.news-cta-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 6px;
+}
+
+/* ==========================================
+   3.3 СТРАНИЦА КОНТАКТЫ + ФОРМА БРОНИ
+   ========================================== */
+.contact-main .text-title-main {
+    margin-bottom: 24px;
+}
+
+.contact-layout {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 36px;
+}
+
+.contact-info {
+    width: 40%;
+    float: left;
+}
+
+.contact-map-wrap {
+    width: 56%;
+    float: right;
+}
+
+.contact-layout::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.contact-book-btn {
+    margin-top: 20px;
+}
+
+.contact-map {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.booking-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.booking-modal:target {
+    display: flex;
+}
+
+.booking-modal-card {
+    width: 100%;
+    max-width: 520px;
+    background: #f8f8f8;
+    border-radius: 16px;
+    padding: 28px 26px 24px;
+    position: relative;
+}
+
+.booking-close {
+    position: absolute;
+    right: 14px;
+    top: 8px;
+    font-size: 30px;
+    color: #444444;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.booking-title {
+    font-family: 'Helvetica', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+.booking-subtitle {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 18px;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.booking-form label {
+    font-size: 13px;
+    color: #585858;
+}
+
+.booking-form input {
+    height: 40px;
+    border: 1px solid #c9b8bb;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-family: 'Helvetica', sans-serif;
+}
+
+.booking-submit {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.booking-success {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #2c372f;
+    color: #d4d3cf;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 1200;
+}
+
+.booking-success.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   3.4 СТРАНИЦА АТМОСФЕРА
+   ========================================== */
+.atmo-main {
+    padding-top: 0;
+}
+
+.atmo-hero {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto 22px;
+    height: clamp(220px, 30vw, 380px);
+}
+
+.atmo-hero img {
+    object-position: center center;
+}
+
+.atmo-lead {
+    max-width: 900px;
+    margin-bottom: 18px;
+}
+
+.atmo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.atmo-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+/* Фирменная бордовая кнопка */
+.layer-frame-2104 {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #380b0e;
+    box-shadow: 0px 4px 4px 0px #0000004d, 0px 8px 12px 6px #00000026;
+    padding: 15px 40px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.layer-frame-2104:hover {
+    background-color: #521317;
+}
+.text-22-btn {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #f5e7ba; /* Бежево-золотой текст */
+}
+
+/* Заголовки разделов */
+.text-title-main {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: -0.06em;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+/* Текстовые блоки */
+.text-desc-main {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 120%;
+    color: #444444;
+    margin-bottom: 30px;
+}
+
+/* Заглушки под фото из макета */
+.photo-container-frame {
+    background-color: #e0e0e0;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.photo-container-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   4. ФИРМЕННЫЙ ЗЕЛЕНЫЙ ПОДВАЛ (FOOTER)
+   ========================================== */
+footer {
+    background-color: #2c372f; /* Глубокий зеленый */
+    color: #d4d3cf; /* Фирменный светлый шрифт подвала */
+    padding: 60px 120px;
+    width: 100%;
+    position: relative;
+}
+
+.footer-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-left-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-el-title {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 35px;
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    color: #d4d3cf;
+}
+
+.footer-el-sub {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 12px;
+    color: #d4d3cf;
+    opacity: 0.8;
+}
+
+.footer-info-address {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.footer-info-address p {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 16px;
+    color: #d4d3cf;
+}
+
+.footer-center-nav {
+    display: flex;
+    gap: 100px;
+}
+
+.footer-col-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-col-links a {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 20px;
+    color: #d4d3cf;
+    text-decoration: none;
+}
+
+/* ==========================================
+   5. МЕДИА-ЗАПРОСЫ: АДАПТИВНОСТЬ И БУРГЕР
+   ========================================== */
+@media screen and (max-width: 1100px) {
+    header nav ul.menu-links {
+        gap: 25px; /* Сужаем отступы меню на ноутбуках */
+    }
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        padding: 20px;
+        align-items: flex-start;
+    }
+    
+    .header-top {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+    
+    .header-title-center h1 {
+        font-size: 24px;
+    }
+
+    .header-btn-right {
+        display: none; /* Прячем кнопку из шапки на телефонах */
+    }
+
+    /* Активируем бургер-иконку */
+    .burger-icon {
+        display: flex;
+    }
+
+    /* Превращаем навигацию в мобильный выпадающий блок */
+    header nav {
+        border-top: none;
+        padding-top: 0;
+    }
+
+    header nav ul.menu-links {
+        display: none; /* Скрыто по умолчанию */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        z-index: 999;
+        border-top: 1px solid #380b0e21;
+    }
+
+    header nav ul.menu-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    header nav ul.menu-links li a {
+        display: block;
+        padding: 15px 0;
+        font-size: 18px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* Магия чекбокса: открытие меню */
+    .burger-checkbox:checked ~ nav ul.menu-links {
+        display: flex;
+    }
+
+    /* Анимация иконки бургера в крестик */
+    .burger-checkbox:checked ~ .burger-icon span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    .burger-checkbox:checked ~ .burger-icon span:nth-child(2) {
+        opacity: 0;
+    }
+    .burger-checkbox:checked ~ .burger-icon span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Адаптив контента и подвала */
+    main {
+        padding: 20px;
+    }
+
+    .hero-cover {
+        height: 220px;
+        margin-bottom: 24px;
+    }
+
+    .home-main .hero-cover {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 14px;
+        height: 180px;
+    }
+
+    .home-main .tall-photo {
+        height: 300px;
+    }
+
+    .home-main .square-photo {
+        height: 200px;
+    }
+
+    .home-main .quote-photo {
+        height: 150px;
+    }
+
+    .home-main .wide-photo {
+        height: 180px;
+    }
+
+    .left-col,
+    .right-col {
+        width: 100%;
+        float: none;
+        min-height: auto;
+    }
+
+    .tall-photo {
+        height: 270px;
+        margin-top: 16px;
+    }
+
+    .square-photo {
+        height: 240px;
+        margin-bottom: 16px;
+    }
+
+    .wide-photo {
+        height: 220px;
+    }
+
+    .kitchen-main {
+        padding-top: 12px;
+    }
+
+    .menu-switcher {
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .menu-tabs {
+        flex: 1;
+    }
+
+    .menu-tab {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .menu-section-title {
+        font-size: 24px;
+    }
+
+    .menu-list li {
+        font-size: 14px;
+    }
+
+    .menu-dish-title {
+        font-size: 24px;
+    }
+
+    .menu-dish-photo {
+        height: 200px;
+    }
+
+    .menu-dish-modal-card {
+        padding: 18px 14px 14px;
+    }
+
+    .kitchen-hero {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 20px;
+        height: 180px;
+    }
+
+    .kitchen-intro-photo,
+    .kitchen-intro-text {
+        width: 100%;
+        float: none;
+    }
+
+    .kitchen-intro-text-wide {
+        width: 100%;
+    }
+
+    .kitchen-intro-photo {
+        height: 190px;
+        margin-bottom: 14px;
+    }
+
+    .kitchen-intro-text .text-title-main {
+        font-size: 30px;
+    }
+
+    .kitchen-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .kitchen-gallery img {
+        aspect-ratio: 1 / 1;
+    }
+
+    .news-main {
+        padding-top: 12px;
+    }
+
+    .news-hero {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 18px;
+        height: 170px;
+    }
+
+    .news-title {
+        font-size: 32px;
+    }
+
+    .news-image {
+        height: 180px;
+    }
+
+    .news-text {
+        font-size: 15px;
+    }
+
+    .news-modal-card {
+        padding: 22px 16px 16px;
+    }
+
+    .news-modal-title {
+        font-size: 26px;
+    }
+
+    .contact-info,
+    .contact-map-wrap {
+        width: 100%;
+        float: none;
+    }
+
+    .contact-map {
+        height: 240px;
+        margin-top: 10px;
+    }
+
+    .booking-success {
+        left: 20px;
+        right: 20px;
+        bottom: 16px;
+        text-align: center;
+    }
+
+    .atmo-hero {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 16px;
+        height: 180px;
+    }
+
+    .atmo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .booking-modal-card {
+        padding: 22px 18px 18px;
+    }
+
+    .booking-title {
+        font-size: 28px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .footer-center-nav {
+        flex-direction: column;
+        gap: 30px;
+    }
+}

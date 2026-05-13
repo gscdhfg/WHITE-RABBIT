@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>white rabbit — контакты</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <header>
+      <div class="header-top">
+        <div class="header-logo-img">
+          <svg width="78" height="77" viewBox="0 0 78 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25.847 21C22.3129 25.5581 18.1669 34.9461 19.1456 37.3384C20.369 40.3288 32.9424 28.3401 35.4162 27.9867C37.8901 27.6332 25.847 47.0092 28.6199 53.9215C30.3032 58.1176 56.156 31.7854 59.5 21" stroke="#1F1F1F" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="header-title-center">
+          <h1><a href="index.html">white rabbit</a></h1>
+        </div>
+        <div class="header-btn-right">
+          <a href="tel:88003938989" class="phone-link">позвонить</a>
+        </div>
+      </div>
+
+      <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+      <label for="burger-toggle" class="burger-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav>
+        <ul class="menu-links">
+          <li><a href="index.html">о ресторане</a></li>
+          <li><a href="meny.html">меню</a></li>
+          <li><a href="kuhna.html">кухня</a></li>
+          <li><a href="novosty.html">новости</a></li>
+          <li><a href="atmosfera.html">атмосфера</a></li>
+          <li><a href="kontakt.html" class="active">контакты</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="contact-main">
+      <h2 class="text-title-main">Контакты</h2>
+
+      <section class="contact-layout">
+        <div class="contact-info">
+          <p class="text-desc-main">Россия, г. Кострома, ул. Советская, д. 16б</p>
+          <p class="text-desc-main"><strong>8 800 393 89 89</strong></p>
+          <p class="text-desc-main">whiterabbit@gmail.com</p>
+
+          <a href="#booking-modal" class="layer-frame-2104 contact-book-btn">
+            <span class="text-22-btn">ЗАБРОНИРОВАТЬ</span>
+          </a>
+        </div>
+
+        <div class="contact-map-wrap">
+          <iframe
+            class="contact-map"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=40.919%2C57.759%2C40.934%2C57.772&layer=mapnik&marker=57.7655%2C40.9265"
+            title="Карта с расположением ресторана"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </section>
+    </main>
+
+    <div id="booking-modal" class="booking-modal">
+      <div class="booking-modal-card">
+        <a href="#" class="booking-close" aria-label="Закрыть форму">×</a>
+        <h3 class="booking-title">Бронирование столика</h3>
+        <p class="booking-subtitle">Оставьте данные, и мы свяжемся с вами</p>
+        <form class="booking-form">
+          <label for="book-name">Имя</label>
+          <input id="book-name" type="text" name="name" required>
+
+          <label for="book-phone">Телефон</label>
+          <input id="book-phone" type="tel" name="phone" placeholder="+7 (999) 999-99-99" inputmode="tel" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" title="Введите телефон в формате +7 (999) 999-99-99" required>
+
+          <label for="book-date">Дата</label>
+          <input id="book-date" type="date" name="date" min="2026-01-01" max="2030-12-31" required>
+
+          <label for="book-time">Время</label>
+          <input id="book-time" type="time" name="time" required>
+
+          <label for="book-guests">Количество гостей</label>
+          <input id="book-guests" type="number" name="guests" min="1" max="20" required>
+
+          <button type="submit" class="layer-frame-2104 booking-submit">
+            <span class="text-22-btn">ОТПРАВИТЬ</span>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div id="booking-success" class="booking-success" aria-live="polite">Спасибо! Бронирование отправлено.</div>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-left-block">
+          <div class="footer-el-title">8 800 393 89 89</div>
+          <div class="footer-el-sub">бронирование</div>
+          <div class="footer-info-address">
+            <p>Ресторан White Rabbit</p>
+            <p>г. Кострома, ул. Советская, д. 16б</p>
+            <p>Ежедневно с 12:00 до 00:00</p>
+          </div>
+        </div>
+        <div class="footer-center-nav">
+          <div class="footer-col-links">
+            <a href="index.html">о ресторане</a>
+            <a href="meny.html">меню</a>
+            <a href="kuhna.html">кухня</a>
+          </div>
+          <div class="footer-col-links">
+            <a href="novosty.html">новости</a>
+            <a href="kontakt.html">контакты</a>
+            <a href="#">ожидаемые события</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const form = document.querySelector(".booking-form");
+      const success = document.getElementById("booking-success");
+      const phoneInput = document.getElementById("book-phone");
+      if (!form || !success) return;
+
+      if (phoneInput) {
+        phoneInput.addEventListener("input", function () {
+          const digits = phoneInput.value.replace(/\D/g, "").replace(/^7/, "").slice(0, 10);
+          let formatted = "+7";
+          if (digits.length > 0) formatted += " (" + digits.slice(0, 3);
+          if (digits.length >= 3) formatted += ")";
+          if (digits.length > 3) formatted += " " + digits.slice(3, 6);
+          if (digits.length > 6) formatted += "-" + digits.slice(6, 8);
+          if (digits.length > 8) formatted += "-" + digits.slice(8, 10);
+          phoneInput.value = formatted;
+        });
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        form.reset();
+        if (window.location.hash === "#booking-modal") {
+          window.location.hash = "";
+        }
+        success.classList.add("show");
+        window.setTimeout(function () {
+          success.classList.remove("show");
+        }, 2600);
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>white rabbit — новости</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <header>
+      <div class="header-top">
+        <div class="header-logo-img">
+          <svg width="78" height="77" viewBox="0 0 78 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25.847 21C22.3129 25.5581 18.1669 34.9461 19.1456 37.3384C20.369 40.3288 32.9424 28.3401 35.4162 27.9867C37.8901 27.6332 25.847 47.0092 28.6199 53.9215C30.3032 58.1176 56.156 31.7854 59.5 21" stroke="#1F1F1F" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="header-title-center">
+          <h1><a href="index.html">white rabbit</a></h1>
+        </div>
+        <div class="header-btn-right">
+          <a href="tel:88003938989" class="phone-link">позвонить</a>
+        </div>
+      </div>
+
+      <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+      <label for="burger-toggle" class="burger-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav>
+        <ul class="menu-links">
+          <li><a href="index.html">о ресторане</a></li>
+          <li><a href="meny.html">меню</a></li>
+          <li><a href="kuhna.html">кухня</a></li>
+          <li><a href="novosty.html" class="active">новости</a></li>
+          <li><a href="atmosfera.html">атмосфера</a></li>
+          <li><a href="kontakt.html">контакты</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="news-main">
+      <section class="news-hero photo-container-frame">
+        <img src="img/Frame%2021166.png" alt="Летняя веранда ресторана">
+      </section>
+
+      <section class="news-list">
+        <article class="news-item" data-full-text="Милости просим отведать новые блюда и разделить с нами трапезу — как водится, с теплом, щедростью и русской душой. В постном меню мы сохранили характер кухни White Rabbit: насыщенные вкусы, сезонные продукты и подачу, которая радует даже без привычных ингредиентов.">
+          <h2 class="news-title">Постное меню</h2>
+          <time class="news-date" datetime="2026-03-25">25.03.2026</time>
+          <figure class="news-image photo-container-frame">
+            <img src="img/Frame%20211661.png" alt="Постное блюдо от шефа">
+          </figure>
+          <p class="news-text">Милости просим отведать новые блюда и разделить с нами трапезу — как водится, с теплом, щедростью и русской душой.</p>
+          <button class="news-open-btn" type="button">читать полностью</button>
+        </article>
+
+        <article class="news-item" data-full-text="Ароматные, осенние, лесные — уже в WHITE RABBIT! Мы собрали сезонные позиции с белыми грибами, лисичками и подосиновиками: от теплых закусок до сытных горячих блюд. Успейте попробовать, пока сезон в самом разгаре.">
+          <h2 class="news-title">Сезон лесных грибов</h2>
+          <time class="news-date" datetime="2025-10-10">10.10.2025</time>
+          <figure class="news-image photo-container-frame">
+            <img src="img/Frame%2021167.png" alt="Салат с сезонными грибами">
+          </figure>
+          <p class="news-text">Ароматные, осенние, лесные — уже в WHITE RABBIT!</p>
+          <button class="news-open-btn" type="button">читать полностью</button>
+        </article>
+
+        <article class="news-item" data-full-text="Встречаем дорогих гостей на нашей летней веранде. В новом летнем меню — легкие закуски, освежающие напитки и блюда, которые особенно приятно пробовать в теплый вечер. Забронируйте стол заранее и проведите лето с вкусом.">
+          <h2 class="news-title">Летнее меню ресторана White Rabbit</h2>
+          <time class="news-date" datetime="2025-05-20">20.05.2025</time>
+          <figure class="news-image photo-container-frame">
+            <img src="img/Frame%2021168.png" alt="Легкая закуска из летнего меню">
+          </figure>
+          <p class="news-text">Встречаем дорогих гостей на нашей летней веранде.</p>
+          <button class="news-open-btn" type="button">читать полностью</button>
+        </article>
+      </section>
+
+      <div class="news-cta-wrap">
+        <a href="tel:88003938989" class="layer-frame-2104">
+          <span class="text-22-btn">позвонить</span>
+        </a>
+      </div>
+
+      <div class="news-modal" id="news-modal" aria-hidden="true">
+        <div class="news-modal-card" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+          <button class="news-modal-close" type="button" aria-label="Закрыть окно">×</button>
+          <h3 class="news-modal-title" id="news-modal-title"></h3>
+          <time class="news-modal-date" id="news-modal-date"></time>
+          <p class="news-modal-text" id="news-modal-text"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-left-block">
+          <div class="footer-el-title">8 800 393 89 89</div>
+          <div class="footer-el-sub">бронирование</div>
+          <div class="footer-info-address">
+            <p>Ресторан White Rabbit</p>
+            <p>г. Кострома, ул. Советская, д. 16б</p>
+            <p>Ежедневно с 12:00 до 00:00</p>
+          </div>
+        </div>
+        <div class="footer-center-nav">
+          <div class="footer-col-links">
+            <a href="index.html">о ресторане</a>
+            <a href="meny.html">меню</a>
+            <a href="kuhna.html">кухня</a>
+          </div>
+          <div class="footer-col-links">
+            <a href="novosty.html">новости</a>
+            <a href="kontakt.html">контакты</a>
+            <a href="#">ожидаемые события</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('news-modal');
+      const modalTitle = document.getElementById('news-modal-title');
+      const modalDate = document.getElementById('news-modal-date');
+      const modalText = document.getElementById('news-modal-text');
+      const closeButton = modal.querySelector('.news-modal-close');
+      const newsItems = document.querySelectorAll('.news-item');
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      function openModal(article) {
+          const title = article.querySelector('.news-title').textContent;
+          const date = article.querySelector('.news-date').textContent;
+          const fullText = article.getAttribute('data-full-text');
+
+          modalTitle.textContent = title;
+          modalDate.textContent = date;
+          modalText.textContent = fullText;
+
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('modal-open');
+      }
+
+      newsItems.forEach(function (article) {
+        article.addEventListener('click', function () {
+          openModal(article);
+        });
+
+        const button = article.querySelector('.news-open-btn');
+        button.addEventListener('click', function (event) {
+          event.stopPropagation();
+          openModal(article);
+        });
+      });
+
+      closeButton.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
